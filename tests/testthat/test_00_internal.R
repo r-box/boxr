@@ -51,3 +51,22 @@ test_that("as_box_id works", {
   expect_error(as_box_id(3.4), class = "boxr_id")
   
 })
+
+test_that("box_filename works", {
+
+  expect_identical(box_filename("testfile.txt"), "testfile.txt")
+  expect_identical(
+    box_filename("\u30c6\u30b9\u30c8\u30d5\u30a1\u30a4\u30eb.txt"),
+    "\u30c6\u30b9\u30c8\u30d5\u30a1\u30a4\u30eb.txt"
+  )
+  expect_identical(box_filename("caf\u00e9.txt"), "caf\u00e9.txt")
+
+  expect_error(
+    box_filename(paste(rep("a", 256), collapse = "")),
+    "255 characters or less"
+  )
+  expect_error(box_filename(" leading.txt"))
+  expect_error(box_filename("."))
+  expect_error(box_filename(".."))
+
+})

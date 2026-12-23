@@ -4,12 +4,6 @@
 # supported are those that contain non-printable ascii, / or \, names with 
 # trailing spaces, and the special names "." and "..".
 box_filename <- function(x) {
-  x <- iconv(x, from = "", to = "ascii")
-  
-  if (is.na(x))
-    stop("box.com accepts only valid ASCII filenames. Filename conversion to",
-         " ASCII via iconv() failed. See ?Encoding")
-  
   if (nchar(x) > 255)
     stop("box.com accepts only filenames of 255 characters or less. Filename ",
          "is ", nchar(x), " characters long.")
